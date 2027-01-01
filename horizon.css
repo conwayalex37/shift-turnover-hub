@@ -1,0 +1,1521 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(manrope.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+#horizon {
+  --soft: #f2f5f4;
+  --ink: #153b48;
+  --muted: #50696e;
+  --line: #dce7e4;
+  --ocean: #153b48;
+  --accent: #16757c;
+  --teal: #136e72;
+  --paper: #fff;
+  --tint: #e5f2ef;
+  --shadow: 0 3px 14px #103c4806;
+  --space: clamp(12px, 1.5vw, 38px);
+  --gap: var(--space);
+  background: var(--soft);
+  color: var(--ink);
+  font:
+    15px/1.55 Inter,
+    system-ui,
+    sans-serif;
+}
+#horizon.dark {
+  --paper: #192e38;
+  --soft: #0f2029;
+  --ink: #edf7f5;
+  --line: #324b55;
+  --muted: #b0c8cc;
+  --accent: #91d8ce;
+  --teal: #95e1cd;
+  --tint: #24434a;
+  color-scheme: dark;
+}
+#horizon :is(h1, h2, h3, .hBrand, .hpHead b) {
+  font-family: Manrope, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+}
+#horizon :is(h2, h3, p) {
+  overflow-wrap: anywhere;
+}
+#horizon :focus-visible {
+  outline: 3px solid #388caa;
+  outline-offset: 2px;
+}
+#horizon [hidden],
+#horizon .hidden,
+#horizon :is(#sidebar, #pages, #altNav, .topbar, #viewBar, #foldOverview, #navShade, #stageShade) {
+  display: none !important;
+}
+#horizon .app-shell,
+#horizon main.main {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+#horizon main.main {
+  padding: 0 var(--space) calc(106px + env(safe-area-inset-bottom));
+}
+#hTop,
+#hRight,
+.hr,
+.hpHead,
+.hpHead b,
+#hTime,
+.hBrand,
+.hb,
+#hdock,
+#horizon #findAll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#horizon .hb,
+#horizon .hBrand,
+#horizon #findAll {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  padding: 8px 11px;
+  border-radius: 11px;
+  line-height: 1.4;
+  min-height: 37px;
+  font:
+    600 14px/1.4 Inter,
+    system-ui;
+  transition: background 0.16s;
+  max-width: 100%;
+}
+#horizon .hb:hover,
+#horizon #findAll:hover,
+#horizon .hb.selected {
+  background: var(--tint);
+  color: var(--teal);
+}
+#horizon .hb.accent,
+#horizon .primary-btn {
+  background: #16757c;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 11px;
+}
+#horizon .hb.accent:hover,
+#horizon .primary-btn:hover {
+  background: #0f5c63;
+}
+#horizon .hi {
+  width: 38px;
+  padding: 6px;
+  flex-shrink: 0;
+}
+#horizon :is(.hb, .hpHead, #findAll, .notification-trigger) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#horizon #hTop {
+  padding: 14px 0;
+  gap: 18px;
+  position: relative;
+  z-index: 9;
+}
+#horizon .hBrand {
+  padding: 0;
+  letter-spacing: -0.045em;
+  font: 800 23px Manrope;
+}
+.hBrand img {
+  width: 36px;
+}
+#hTime {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+#horizon #connection {
+  display: inline-flex;
+  align-items: center;
+  color: var(--teal);
+  gap: 6px;
+}
+#horizon #connection:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#horizon #connection.stale {
+  color: var(--urgent-fg);
+}
+#hRight {
+  margin-left: auto;
+  gap: 6px;
+}
+#horizon #findAll {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  width: auto;
+  color: var(--muted);
+  font-weight: 500;
+}
+#findAll kbd {
+  font-size: 11px;
+  color: var(--muted);
+}
+#horizon #notificationButton {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  animation: none;
+  box-shadow: none;
+  position: relative;
+}
+#horizon #notificationPanel {
+  position: fixed;
+  top: 70px;
+  right: 12px;
+  max-height: 75dvh;
+  overflow: auto;
+  z-index: 230;
+  background: var(--paper);
+  max-width: calc(100vw - 24px);
+}
+#horizon #hdock {
+  position: fixed;
+  z-index: 80;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 18px);
+  background: var(--ocean);
+  border: 1px solid #527378;
+  color: white;
+  padding: 6px;
+  border-radius: 21px;
+  gap: 3px;
+  box-shadow: 0 6px 18px #0c283425;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+#horizon #hdock .hb {
+  padding: 12px 18px;
+  border-radius: 15px;
+  font-size: 14px;
+  color: #daebed;
+  font-weight: 550;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+#horizon #hdock .hb.selected,
+#horizon #hdock .hb:hover {
+  color: #153b48;
+  background: #b9dcd3;
+}
+#horizon[data-dock="Top"] #hdock {
+  position: relative;
+  inset: auto;
+  transform: none;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 10px;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  color: var(--ink);
+  border-radius: 0;
+  margin: 0 0 14px;
+}
+#horizon[data-dock="Top"] #hdock .hb {
+  color: inherit;
+}
+#horizon[data-dock="Top"] #hdock .hb.selected {
+  color: var(--teal);
+  background: var(--tint);
+}
+#horizon:is([data-dock="Left"], [data-dock="Right"]) #hdock {
+  flex-direction: column;
+  left: 10px;
+  bottom: 50%;
+  transform: translateY(50%);
+  max-height: 96dvh;
+  overflow: auto;
+  justify-content: flex-start;
+}
+#horizon[data-dock="Right"] #hdock {
+  left: auto;
+  right: 10px;
+}
+#horizon:is([data-dock="Left"], [data-dock="Right"]) #hdock .hb {
+  flex-direction: column;
+  padding: 12px 5px;
+  width: 100%;
+  font-size: 12px;
+}
+#horizon[data-dock="Right"] main.main {
+  padding-right: 120px;
+}
+#horizon[data-dock="Left"] main.main {
+  padding-left: 120px;
+}
+#horizon:not([data-dock="Bottom"]) main.main {
+  padding-bottom: 28px;
+}
+#hGrid,
+.hcol {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space);
+  flex-wrap: wrap;
+}
+.hcol {
+  flex: var(--fraction) 1 0px;
+  min-width: min(100%, 344px);
+  flex-direction: column;
+  max-width: 100%;
+}
+.hp {
+  width: 100%;
+  position: relative;
+  background: var(--paper);
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.hpBody {
+  padding: clamp(14px, 2cqw, 36px);
+  border-radius: inherit;
+}
+.hpBody[style*="height:"],
+.duo .hpBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.duo .hpBody {
+  height: max(400px, calc(100dvh - 264px));
+}
+.hpHead {
+  padding: 12px 15px 10px;
+  gap: 4px;
+}
+.hpHead b {
+  margin-right: auto;
+  font-size: 19px;
+}
+.hpHead b svg {
+  color: var(--teal);
+}
+.hpHead select {
+  width: auto;
+  max-width: 65%;
+  margin-right: auto;
+}
+#horizon #hGrid .page {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+#horizon #hGrid .page-heading:not(#sky) h1 {
+  display: none;
+}
+#horizon #hGrid .panel {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+}
+#horizon
+  #hGrid
+  :is(
+    #tileGrid,
+    #tile-overview,
+    .current-shift-panel,
+    #briefWrap,
+    .shift-briefing-hero,
+    #h-overview .hpBody
+  ) {
+  margin: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  grid-area: auto;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#horizon #h-overview .hpBody[style*="height:"],
+#horizon .duo #h-overview .hpBody {
+  overflow: auto;
+}
+#horizon .duo #h-overview .hpBody {
+  height: max(400px, calc(100dvh - 264px));
+}
+#horizon #sky {
+  display: flex;
+  align-items: center;
+  padding: 19px clamp(17px, 3cqw, 36px);
+  position: relative;
+  min-height: 120px;
+  margin: 0;
+  isolation: isolate;
+}
+#sky .panorama {
+  inset: 0;
+  border-radius: 19px 19px 0 0;
+}
+#horizon #sky .panorama svg {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  object-fit: cover;
+  transform: none;
+}
+#horizon #sky #currentShiftTitle {
+  font-size: clamp(30px, 4cqw, 40px);
+  color: var(--ink);
+}
+#horizon #hGrid #briefWrap {
+  padding: clamp(15px, 3cqw, 38px);
+  max-width: 1120px;
+  margin: auto;
+}
+#horizon #briefWrap .brief-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+.brief-label {
+  margin-right: auto;
+}
+#horizon #briefWrap #briefTools {
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#horizon #briefWrap #briefTools > * {
+  max-width: 100%;
+  width: auto;
+}
+#horizon #briefWrap #briefTools button {
+  font-size: 13px;
+  padding: 8px 12px;
+  min-height: 36px;
+}
+#horizon #briefWrap #briefTools .briefing-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#briefingVoiceStatus:empty {
+  display: none;
+}
+#horizon #briefPriorities {
+  margin: 12px 0 20px;
+}
+#horizon #briefPriorities.no-critical {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: var(--teal);
+  font-size: 14px;
+}
+#horizon
+  #hGrid
+  :is(
+    .report,
+    .report p,
+    .report li,
+    .report .brief-line,
+    .report .brief-line span:not(.tile-tag, .tag),
+    .management-post p.multiline,
+    .multiline
+  ) {
+  font-size: var(--read);
+  line-height: 1.62;
+  letter-spacing: -0.012em;
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+#horizon #hGrid .report {
+  white-space: normal;
+  margin: 1em 0;
+  max-width: 82ch;
+}
+#horizon #hGrid .report p {
+  margin: 0 0 1em;
+}
+#horizon #hGrid .report :is(b, strong),
+#horizon #hGrid .brief-site {
+  font: 750 1.1em Manrope;
+  color: var(--teal);
+  letter-spacing: -0.025em;
+}
+#horizon #hGrid .brief-title h3 {
+  font-size: clamp(23px, 3cqw, 30px);
+}
+#horizon #hGrid .brief-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#horizon
+  #hGrid
+  :is(.urgent-text span, .directive-copy, .directive-preview strong, .issue-text, .report, .brief-line) {
+  overflow: visible;
+  text-overflow: unset;
+  -webkit-line-clamp: unset;
+  max-height: none;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+#horizon #hGrid :is(.report, .rich, .ProseMirror) {
+  overflow-x: auto;
+}
+#horizon img {
+  max-width: 100%;
+  height: auto;
+}
+#horizon #hGrid #h-notices .hpBody,
+#hb-shortcuts {
+  padding: 0 19px 16px;
+}
+#horizon #hb-notices .directive-preview {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: inherit;
+  width: 100%;
+  padding: 17px 0;
+}
+#horizon #hb-notices .directive-preview:hover {
+  background: var(--soft);
+}
+#horizon #hb-notices strong {
+  font: 750 19px/1.35 Manrope;
+  letter-spacing: -0.03em;
+}
+#horizon #hb-notices .directive-copy {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+#hb-notices .notice-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+#horizon .hTools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 7px;
+}
+#horizon .hTools .hb {
+  background: var(--soft);
+  justify-content: flex-start;
+  min-height: 47px;
+}
+#horizon .hTools .hb:hover {
+  background: var(--tint);
+}
+#horizon #hEdit:not(:empty) {
+  position: sticky;
+  top: 5px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px #1233;
+  border: 1px solid var(--line);
+  padding: 9px;
+  margin: 0 0 12px;
+  border-radius: 15px;
+  z-index: 42;
+}
+#hEdit select {
+  width: auto;
+}
+#horizon.hediting .hp {
+  outline: 1px dashed var(--accent);
+}
+#horizon.hediting .mover,
+.resizeH {
+  touch-action: none;
+  cursor: grab;
+}
+.resizeH {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--tint);
+  color: var(--teal);
+  border-radius: 14px 0;
+  border: none;
+  cursor: nwse-resize;
+  z-index: 2;
+}
+#horizon .hp[data-edge="left"] {
+  border-left: 6px solid var(--accent);
+}
+#horizon .hp[data-edge="right"] {
+  border-right: 6px solid var(--accent);
+}
+#horizon .hp[data-edge="before"] {
+  border-top: 6px solid var(--accent);
+}
+#horizon .hp[data-edge="after"] {
+  border-bottom: 6px solid var(--accent);
+}
+#tourH,
+#hFloat:not(:empty) {
+  position: fixed;
+  z-index: 100;
+  right: 18px;
+  bottom: 108px;
+  width: min(340px, 90%);
+  border-radius: 18px;
+  background: var(--paper);
+  padding: 20px;
+  box-shadow: 0 10px 60px #102f4650;
+  border: 1px solid var(--line);
+}
+#horizon .hintH {
+  outline: 3px solid #d79744;
+}
+#horizon dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  max-width: 94vw;
+  max-height: 90dvh;
+}
+#horizon #profileH {
+  width: 380px;
+}
+#profileH .side-bottom,
+#profileH .profile,
+#profileH .sidebar-note {
+  display: grid;
+  position: static;
+  gap: 6px;
+  background: transparent;
+  margin: 10px 0;
+  padding: 0;
+  color: inherit;
+}
+#profileH :is(input, small, #logout) {
+  color: inherit;
+  background: var(--soft);
+}
+#horizon .signal-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#horizon #hSignals:has(button:not([hidden], .hidden)),
+#hNav:not(:empty) {
+  margin-bottom: 12px;
+}
+#horizon #hNav .hb {
+  padding: 3px 6px;
+  color: var(--teal);
+}
+#horizon .signal-line :is(#urgentBar, #ackNotice) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+#horizon .signal-line #ackNotice {
+  font-size: 14px;
+  color: var(--teal);
+}
+#horizon #hGrid #h-overview .brief-head #briefMore {
+  position: static;
+}
+#horizon #hGrid #briefMenu {
+  top: 58px;
+  right: 16px;
+  z-index: 12;
+}
+@media (max-width: 1050px) {
+  #horizon #findAll :is(span, kbd),
+  #hTime #azTime {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #horizon #hTop {
+    gap: 7px;
+    padding: 10px 0;
+  }
+  #horizon #hdock .hb {
+    padding: 9px 6px;
+    gap: 4px;
+    font-size: 12px;
+    flex-direction: column;
+  }
+  #horizon #hTime {
+    display: none;
+  }
+  #horizon:is([data-dock="Left"], [data-dock="Right"]) #hdock {
+    position: relative;
+    transform: none;
+    inset: auto;
+    flex-direction: row;
+    margin: 0 auto 12px;
+  }
+  #horizon:is([data-dock="Left"], [data-dock="Right"]) main.main {
+    padding-inline: var(--space);
+  }
+  #horizon #hEdit:not(:empty) {
+    position: static;
+  }
+  .duo .hpBody,
+  #horizon .duo #h-overview .hpBody {
+    height: auto;
+  }
+  #horizon .hcol {
+    min-width: 100%;
+  }
+}
+@media (max-width: 630px) {
+  #horizon .hBrand {
+    font-size: 19px;
+  }
+  #horizon .hBrand img {
+    width: 29px;
+  }
+  #horizon #hRight {
+    gap: 2px;
+  }
+  #horizon #hRight .hb,
+  #horizon #findAll,
+  #horizon #notificationButton {
+    padding: 5px;
+    width: 34px;
+  }
+  #horizon #hRight .hb span {
+    display: none;
+  }
+  #horizon #newPost {
+    font-size: 12px;
+    padding: 8px;
+  }
+  #horizon #hdock .hb {
+    font-size: clamp(10px, 2.65vw, 12px);
+    min-height: 49px;
+    padding: 7px 2px;
+  }
+  #horizon #hdock {
+    justify-content: space-evenly;
+    width: 100%;
+    gap: 2px;
+  }
+  #horizon #sky .panorama svg {
+    width: 100%;
+    opacity: 0.56;
+  }
+  #horizon #sky #progressBox {
+    display: none;
+  }
+  #horizon #briefWrap #briefTools {
+    gap: 4px;
+  }
+  #horizon #hGrid :is(.brief-line, .entry-wrap) {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 440px) {
+  #horizon #hTop {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  #horizon #newPost {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  #horizon #hRight {
+    display: contents;
+  }
+  #horizon #hTop {
+    grid-template-columns: 1fr repeat(4, auto);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #horizon
+    :is(
+      #hTop,
+      #hNav,
+      #hSignals,
+      #hdock,
+      #hEdit,
+      .hpHead,
+      .hcol:not(:has(#h-overview)),
+      .hp:not(#h-overview),
+      #sky,
+      #briefTools,
+      .brief-head,
+      #hIndex,
+      #hFloat
+    ) {
+    display: none !important;
+  }
+  #horizon :is(#hGrid, .hcol, .hp, .hpBody, #h-overview .hpBody, #page-overview, #briefWrap) {
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+#horizon #hGrid #tile-overview #briefWrap {
+  padding: clamp(16px, 3.5cqw, 42px);
+  padding-top: 20px;
+}
+#horizon #toast {
+  bottom: 106px;
+  pointer-events: none;
+}
+#horizon #comms.hasList,
+.compareH {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 2cqw, 40px);
+  align-items: start;
+}
+#horizon #comms.hasList {
+  grid-template-columns: minmax(210px, 26fr) minmax(0, 74fr);
+}
+#horizon #h-roc .hpBody {
+  padding-top: 0;
+}
+#horizon #page-roc .results-meta {
+  margin: 12px 0;
+}
+#horizon #page-roc .toolbar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#horizon #page-roc .toolbar > * {
+  flex: 1 1 170px;
+}
+#horizon #hGrid .management-post {
+  padding: 12px clamp(10px, 3cqw, 48px);
+  margin: 0 auto;
+  max-width: 1000px;
+  border: 0;
+  width: 100%;
+  line-height: 1.6;
+}
+#horizon #hGrid .management-post > h2 {
+  font-size: clamp(24px, 3cqw, 34px);
+  margin: 14px 0 4px;
+}
+#horizon #hGrid .management-post p.multiline {
+  margin: 22px 0;
+}
+#horizon #hGrid .management-post details {
+  margin: 12px 0;
+}
+#horizon .entryH {
+  display: grid;
+  gap: 7px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 16px 12px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  width: 100%;
+  justify-items: start;
+}
+#horizon .entryH :is(p, h3) {
+  margin: 0;
+}
+#horizon .entryH strong {
+  font: 700 17px/1.4 Manrope;
+}
+#horizon button.entryH:hover,
+#horizon button.entryH.picked {
+  background: var(--tint);
+  border-color: transparent;
+  border-radius: 12px;
+}
+#commIndex {
+  overflow: auto;
+  max-height: 70dvh;
+}
+#horizon .segments {
+  gap: 3px;
+  margin-bottom: 15px;
+}
+#horizon .segments .selected {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#horizon .filtersH > * {
+  flex: 1 1 115px;
+}
+#horizon #hFloat:not(:empty) {
+  top: 80px;
+  bottom: auto;
+  max-height: 55dvh;
+  overflow: auto;
+}
+#horizon #hSignals .hotH,
+#horizon .hotH {
+  background: var(--urgent-bg);
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: var(--urgent-fg);
+  border: 1px solid var(--urgent-rule);
+}
+#horizon #hGrid .tag.Urgent {
+  color: #8e4b09;
+  background: #ffeedb;
+}
+#horizon #hGrid .tag.High {
+  color: #735907;
+  background: #fff4c9;
+}
+#horizon #hGrid .tag.Critical {
+  color: #a82f39;
+  background: #ffebed;
+}
+#horizon #hGrid .tag.done {
+  color: #236349;
+  background: #def4e9;
+}
+#horizon #hb-admin h2 {
+  font-size: 23px;
+  margin: 20px 0 12px;
+}
+#horizon #hGrid .hb:has(svg) {
+  flex-wrap: nowrap;
+}
+#horizon #hTop #findAll {
+  min-width: 0;
+}
+#horizon #sheet {
+  width: min(700px, 94vw);
+}
+#horizon #hRecent details {
+  margin: 10px;
+}
+#horizon #hRecent .hb {
+  display: flex;
+  text-align: left;
+}
+#horizon #mMore {
+  margin: 12px 0;
+}
+#horizon #hGrid :is(.toolbar, .inline, .page-heading) {
+  flex-wrap: wrap;
+}
+#horizon #hGrid .page-heading {
+  margin: 0;
+}
+#horizon .hCorrections {
+  margin-top: 12px;
+}
+#horizon #hGrid :is(.issue-card, .task-item) {
+  box-shadow: none;
+  border-radius: 10px;
+}
+#horizon .mover {
+  cursor: grab;
+}
+@container (max-width:820px) {
+  #horizon
+    #hGrid
+    :is(
+      #comms.hasList,
+      .compareH,
+      .site-layout,
+      .form-grid,
+      .history-calendar,
+      .calendar-grid-wrap,
+      .cal-layout,
+      .content-grid,
+      .passdown-grid,
+      .feed-layout,
+      .board
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #horizon #commIndex {
+    max-height: 200px;
+  }
+  #horizon
+    #hGrid
+    :is(.toolbar, .page-heading, .inline, .passdown-view-tabs, .site-tools, .site-commands, .filters) {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  #horizon #hGrid :is(input, select, button) {
+    max-width: 100%;
+  }
+  #horizon #hGrid .directory {
+    position: static;
+  }
+}
+
+#horizon .modal-backdrop.open {
+  z-index: 300;
+}
+#horizon #toast {
+  z-index: 500;
+}
+#horizon #layoutPanel {
+  z-index: 240;
+}
+#horizon #lookShade {
+  z-index: 235;
+}
+#horizon .app-shell[inert] #hdock {
+  visibility: hidden;
+}
+
+#horizon .recapIntro {
+  padding: clamp(12px, 6cqw, 72px);
+  background: var(--soft);
+  border-radius: 19px;
+  max-width: 1120px;
+  margin: auto;
+}
+#horizon .recapIntro h1,
+#horizon .chapter h1 {
+  font-size: clamp(34px, 4vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 14px 0 32px;
+}
+#horizon .recapIntro .hr {
+  margin: 17px 0;
+}
+#horizon .recapIntro p {
+  max-width: 65ch;
+}
+#horizon #deckH[open] {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  border: none;
+  display: grid;
+  grid-template-rows: auto auto minmax(130px, 1fr) auto;
+  gap: 4px;
+  padding: 12px clamp(10px, 3vw, 48px) 18px;
+}
+#horizon .deckTools {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  gap: 4px;
+}
+#horizon .deckTools > b {
+  margin-right: auto;
+}
+#horizon .deckTools select {
+  width: auto;
+  padding: 7px;
+}
+#horizon #deckText {
+  font: 450 var(--large)/1.6 Inter;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 12px;
+}
+#horizon #deckText .chapter {
+  max-width: 74ch;
+  margin: 0 auto;
+  padding: clamp(22px, 5vw, 85px) 12px;
+}
+#horizon #deckText .chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+#horizon #deckText :is(p, .multiline, .report, .brief-line, .report p, .step-copy, .brief-line b) {
+  font-size: inherit;
+  color: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  max-height: none;
+  overflow: visible;
+}
+#horizon #deckText small {
+  font-size: max(15px, 0.67em);
+  line-height: 1.4;
+  color: var(--teal);
+}
+#horizon #deckText h3 {
+  font-size: 1.12em;
+}
+#horizon #deckFoot {
+  gap: 6px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+#horizon #markers {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  justify-content: safe center;
+  gap: 4px;
+}
+#horizon #markers .hb {
+  flex: none;
+}
+#horizon #deckAlert {
+  color: var(--urgent-fg);
+}
+#horizon .recapWarn {
+  font-size: 0.77em;
+  padding: 0.6em 1em;
+  background: var(--soft);
+  border-radius: 12px;
+  margin: 0.7em 0;
+}
+@media (max-width: 700px), (max-height: 560px) {
+  #horizon #deckH[open] {
+    padding: 6px 8px;
+  }
+  #horizon #deckH .hb {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  #horizon #deckH .deckTools {
+    gap: 0;
+  }
+  #horizon #deckText .chapter {
+    padding: 17px 7px;
+  }
+  #horizon #deckH .deckTools b {
+    display: none;
+  }
+}
+
+#horizon[data-dock="Bottom"] main.main {
+  height: calc(100dvh - 84px - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding-bottom: 20px;
+  scroll-padding-block: 6px 30px;
+}
+#horizon[data-dock="Bottom"] #hdock {
+  bottom: calc(10px + env(safe-area-inset-bottom));
+}
+#horizon #hTop {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+  z-index: 38;
+}
+#horizon[data-dock="Bottom"] main.main {
+  scroll-padding-top: 85px;
+}
+#horizon.hediting #hTop {
+  position: relative;
+}
+#horizon #hFloat:not(:empty) {
+  pointer-events: none;
+}
+#horizon #hFloat button {
+  pointer-events: auto;
+}
+#horizon #hGrid .hpBody {
+  scroll-padding-block: 10px;
+}
+#horizon #hSignals .signal-line {
+  padding: 0;
+  gap: 8px;
+  justify-content: flex-start;
+  min-height: 0;
+}
+#horizon #hSignals #urgentBar:empty {
+  display: none;
+}
+#horizon #hSignals:has(button:not([hidden], .hidden)) {
+  margin-bottom: 9px;
+}
+#horizon #hGrid #h-overview .brief-label {
+  font-size: 19px;
+}
+#horizon #hGrid #briefWrap .brief-head {
+  margin: 0 0 5px;
+}
+#horizon #hGrid #briefWrap #briefTools {
+  margin: 0 0 10px;
+}
+#horizon #hGrid .report .brief-line {
+  margin: 0;
+  padding: 12px 0;
+}
+#horizon #hGrid #sky {
+  padding-block: 14px;
+  min-height: 110px;
+}
+#horizon #hGrid #h-overview #currentPassdownContent > .brief-title h3 {
+  margin-block: 0;
+}
+#horizon #hGrid .report {
+  margin: 12px 0;
+}
+#horizon #hGrid #currentPassdownContent {
+  margin-top: 12px;
+}
+#horizon #hGrid #h-overview .brief-head .hb {
+  align-self: center;
+}
+#horizon #hGrid .brief-title {
+  margin-bottom: 5px;
+}
+#horizon .tag {
+  font-size: 13px;
+}
+#horizon #hNav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#horizon #hNav:empty {
+  display: none;
+}
+#horizon #hGrid .hp .entry-wrap:first-child {
+  margin-top: 0;
+}
+@media (max-width: 800px) {
+  #horizon[data-dock="Bottom"] main.main {
+    scroll-padding-top: 124px;
+    height: calc(100dvh - 80px - env(safe-area-inset-bottom));
+  }
+  #horizon #hTop {
+    position: relative;
+  }
+}
+@media print {
+  #horizon[data-dock="Bottom"] main.main {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+#horizon #hTop #newPost {
+  margin: 0;
+  max-width: 100%;
+}
+#horizon .hpBody button,
+#horizon .hpBody input,
+#horizon .hpBody select {
+  min-width: 0;
+}
+#horizon #hGrid .entry-tools button {
+  white-space: normal;
+}
+#horizon #sky #dashTitle {
+  margin: 0;
+}
+#horizon #hGrid #sky #shiftIntro {
+  gap: 3px;
+}
+#horizon .hpHead b {
+  font-size: clamp(17px, 3cqw, 22px);
+}
+#horizon .app-shell:has(#layoutPanel:not([hidden])) #hFloat,
+#horizon.hediting #hFloat {
+  display: none;
+}
+@media (max-width: 440px) {
+  #horizon #hTop {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 34px);
+  }
+  #horizon #hTop .hBrand {
+    justify-content: start;
+  }
+  #horizon #hTop #newPost {
+    width: calc(100% - 1px);
+  }
+  #horizon #hTop > * {
+    margin-inline: 0 !important;
+  }
+}
+
+#hMobileState {
+  display: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 0 0 6px;
+}
+#horizon.hfocus:not(.hediting) #hGrid .hpBody {
+  padding-inline: clamp(14px, 3vw, 72px);
+}
+#horizon.hfocus:not(.hediting) #hGrid #h-overview #sky {
+  display: none;
+}
+#horizon.hfocus #hGrid #briefWrap {
+  max-width: 1180px;
+}
+#horizon.hfocus #hGrid #h-overview {
+  --read: max(22px, var(--sizeChoice, 19px));
+}
+#horizon.hfocus #hdock .hb {
+  padding-block: 8px;
+}
+#horizon.hfocus #hGrid .hpBody:has(#page-overview) {
+  padding-inline: 0;
+}
+#horizon[data-preset="Minimal"]:not(.hediting) #hGrid #sky {
+  min-height: 66px;
+}
+#horizon[data-preset="Minimal"]:not(.hediting) #sky #progressBox {
+  display: none;
+}
+#horizon[data-preset="Minimal"] #hGrid .hp {
+  max-width: none;
+}
+#horizon #hGrid .hp:has(#page-overview) .brief-label {
+  font-family: Manrope;
+}
+#horizon .mini-action,
+#horizon .notification-trigger {
+  animation: none;
+}
+#horizon #hGrid .hcol,
+.hp {
+  min-inline-size: 0;
+}
+#horizon #hGrid .hcol {
+  min-inline-size: min(344px, 100%);
+}
+#horizon #hGrid .hpHead:has(select) select {
+  margin-right: auto;
+}
+#horizon #hTime #syncAge {
+  font-size: 12px;
+}
+#horizon .hpBody:has(#page-overview) {
+  min-width: 0;
+}
+#horizon #hTime #syncAge:empty {
+  display: none;
+}
+@media (max-width: 800px) {
+  #hMobileState {
+    display: block;
+  }
+  #horizon #hGrid .hcol {
+    min-inline-size: 100%;
+  }
+}
+@media (max-width: 450px) {
+  #horizon #hTop {
+    padding-block: 7px 4px;
+  }
+  #horizon #hGrid #tile-overview #briefWrap {
+    padding-top: 12px;
+  }
+  #horizon #sky #shiftDate {
+    font-size: 12px;
+  }
+  #horizon #hGrid #sky {
+    padding-block: 10px;
+    min-height: 88px;
+  }
+  #horizon #hGrid #sky #currentShiftTitle {
+    font-size: 26px;
+  }
+  #horizon #hGrid #sky #currentShiftWindow {
+    font-size: 12px;
+  }
+  #horizon #briefWrap .brief-head .brief-label {
+    font-size: 17px;
+  }
+  #horizon #hGrid .hpHead {
+    gap: 0;
+    padding: 10px 12px 6px;
+  }
+  #horizon #hGrid .hpHead b {
+    gap: 5px;
+    font-size: 16px;
+  }
+  #horizon #hGrid .hpHead .hi {
+    width: 33px;
+  }
+  #horizon #hGrid #briefTools .briefing-actions {
+    display: flex;
+    width: auto;
+  }
+  #horizon #hGrid #briefWrap #briefTools {
+    margin: 8px 0;
+  }
+  #horizon #hGrid .hp .management-post {
+    padding-inline: 0;
+  }
+  #horizon #hGrid .brief-label {
+    flex: 1 1 100%;
+  }
+}
+@media (min-width: 2000px) {
+  #horizon .hpHead b {
+    font-size: 25px;
+  }
+  #horizon #hGrid #h-overview #briefWrap {
+    max-width: 1250px;
+  }
+  #horizon #hGrid #h-overview {
+    --read: max(20px, var(--sizeChoice, 19px));
+  }
+  #horizon #hb-notices .directive-copy {
+    font-size: 18px;
+  }
+}
+
+/* Page preferences stay independent from the panel grid. */
+#horizon[data-theme="ocean"] {
+  --accent: #205d93;
+  --teal: #275e87;
+  --tint: #e3f1ff;
+}
+#horizon[data-theme="iris"] {
+  --accent: #64529b;
+  --teal: #58468c;
+  --tint: #eee9ff;
+}
+#horizon[data-theme="grove"] {
+  --accent: #317256;
+  --teal: #235e43;
+  --tint: #e5f5ed;
+}
+#horizon.dark[data-theme="ocean"] {
+  --accent: #a5d3ff;
+  --teal: #9ecffe;
+  --tint: #28455e;
+}
+#horizon.dark[data-theme="iris"] {
+  --accent: #d2bfff;
+  --teal: #cfc5ff;
+  --tint: #41385a;
+}
+#horizon.dark[data-theme="grove"] {
+  --accent: #aaedc4;
+  --teal: #9adbb8;
+  --tint: #294737;
+}
+#horizon:not(.dark) .hb.accent {
+  background: var(--accent);
+}
+#horizon #briefWrap #briefTools #readBriefingBtn {
+  color: var(--teal);
+  background: var(--paper);
+  border: 0;
+}
+#horizon #hGrid .page[data-width="narrow"] {
+  margin-inline: auto;
+  max-width: 880px;
+}
+#horizon #hGrid .page[data-width="wide"] :is(#briefWrap, .report) {
+  max-width: none;
+}
+#horizon #hGrid .page[data-width="narrow"] #briefWrap {
+  max-width: 68ch;
+}
+#horizon #hGrid .page[data-density="compact"] .report .brief-line {
+  padding-block: 6px;
+}
+#horizon #hGrid .page[data-density="detailed"] .report .brief-line {
+  padding-block: 18px;
+}
+#horizon #hGrid .page:not(#page-overview)[data-size="large"] {
+  --read: 23px;
+}
+#horizon #hGrid .page:not(#page-overview)[data-size="extra"] {
+  --read: 28px;
+}
+#horizon:not(.hediting) #hGrid:not(.duo):has(#page-overview[data-rail="none"]) #h-shortcuts {
+  display: none;
+}
+#horizon:not(.hediting) #hGrid:not(.duo):has(#page-overview[data-rail="left"]) #h-shortcuts {
+  order: -1;
+}
+#horizon #hGrid .page[data-density="compact"] .management-post {
+  padding: 10px;
+}
+#horizon #hGrid .page[data-density="detailed"] .management-post {
+  padding: 24px;
+}
