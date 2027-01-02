@@ -1,0 +1,861 @@
+/* Personal Experience. Status and urgency never inherit a personal accent. */
+#horizon {
+  --focus: var(--teal);
+  --elevated: var(--paper);
+  --hover: var(--tint);
+  --statusRed: #a62535;
+  --statusOrange: #9a3504;
+  --statusAmber: #785000;
+  --statusGreen: #176442;
+  --row34: 15px;
+  --stroke: color-mix(in srgb, var(--ink) 50%, var(--paper));
+}
+#horizon.dark {
+  --statusRed: #ffacb1;
+  --statusOrange: #ffb684;
+  --statusAmber: #f9d086;
+  --statusGreen: #8ce8ba;
+}
+#horizon[data-space34="compact"] {
+  --row34: 9px;
+  --space: clamp(10px, 1vw, 24px);
+}
+#horizon[data-space34="detailed"] {
+  --row34: 21px;
+  --space: clamp(16px, 2vw, 42px);
+}
+#horizon #hGrid .page[data-density="compact"] {
+  --row34: 9px;
+}
+#horizon #hGrid .page[data-density="detailed"] {
+  --row34: 21px;
+}
+#horizon :focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px;
+  scroll-margin: 16px;
+}
+#horizon #hdock :focus-visible {
+  outline-color: currentColor !important;
+  outline-offset: -3px;
+}
+#horizon :where(button, summary, select) {
+  cursor: pointer;
+}
+#horizon :is(button, input, textarea, select):disabled {
+  cursor: default;
+}
+#horizon
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea
+  ) {
+  background-color: var(--paper);
+  color: var(--ink);
+  border-color: var(--stroke);
+  min-width: 0;
+  max-width: 100%;
+}
+#horizon ::placeholder {
+  color: var(--muted);
+  opacity: 0.9;
+}
+#horizon
+  :is(
+    .hb.accent,
+    .primary-btn,
+    #newPost,
+    #inlineManager,
+    #smart34 [data-smart="publish"],
+    #previewSmart,
+    #splitSmart
+  ):not(:disabled) {
+  background: var(--solid);
+  color: white;
+  border-color: transparent;
+}
+#horizon .hb[aria-pressed="true"],
+#horizon .hb.selected {
+  background: var(--tint);
+  color: var(--teal);
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+#horizon .hb[aria-pressed="true"]:after {
+  content: "✓";
+  font-weight: 750;
+}
+#horizon #hEdit :is(.hi, [data-pref="accent"])[aria-pressed="true"]:after {
+  content: none;
+}
+#horizon :is(.primary-btn, .hb):enabled:hover {
+  filter: brightness(0.96);
+}
+#horizon :is(.panel, .hp, .modal, dialog) {
+  box-shadow:
+    0 3px 10px #183c4605,
+    0 1px 2px #183c4605;
+}
+#horizon :is(.modal, dialog) {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+#horizon .hp {
+  border-radius: 18px;
+}
+#horizon
+  :is(.form-grid, .inline, .hr, .hp, .hpBody, .page, .entry34, .smartItem)
+  > * {
+  min-width: 0;
+}
+#horizon #hGrid #h-overview {
+  border-color: color-mix(in srgb, var(--teal) 23%, var(--paper));
+}
+#horizon #hGrid #sky {
+  min-height: 98px;
+  padding: 14px clamp(16px, 3cqw, 32px);
+}
+#horizon[data-art="Hide"] #hGrid #sky {
+  background: var(--tint) !important;
+  color: var(--ink) !important;
+}
+#horizon[data-art="Hide"]
+  #hGrid
+  #sky
+  :is(h2, h3, p, small, span, b, strong, div) {
+  color: var(--ink) !important;
+}
+#horizon[data-art="Hide"] #sky:before,
+#horizon[data-art="Hide"] #sky:after,
+#horizon[data-art="Hide"] #sky img {
+  display: none !important;
+}
+#horizon #hGrid #briefWrap {
+  padding-inline: clamp(14px, 3cqw, 34px);
+}
+#horizon #hGrid #currentPassdownContent .brief-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+#horizon #hGrid #currentPassdownContent .brief-title h3 {
+  font-size: clamp(23px, 3cqw, 30px);
+  font-weight: 750;
+  line-height: 1.24;
+  color: var(--ink);
+}
+#horizon #hGrid #currentPassdownContent .brief-title small {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 550;
+}
+#horizon #hGrid #currentPassdownContent .report {
+  margin-top: 0;
+}
+#horizon #hGrid #currentPassdownContent .report .brief-line {
+  padding: var(--row34) 0;
+  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  line-height: 1.56;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow-wrap: anywhere;
+}
+#horizon
+  #hGrid
+  #currentPassdownContent
+  .report
+  .brief-line
+  > div:has(> .line-copy) {
+  display: block;
+  flex: 1 1 75%;
+  min-width: 0;
+}
+#horizon #hGrid #currentPassdownContent .report .brief-line .line-copy {
+  line-height: 1.56;
+  color: var(--ink);
+  font-size: var(--read);
+}
+#horizon #hGrid #currentPassdownContent .report .brief-line > div > b {
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: calc(var(--read) + 1px);
+  letter-spacing: -0.023em;
+  color: var(--teal);
+  font-weight: 800;
+  margin-right: 5px;
+}
+#horizon #hGrid #currentPassdownContent .report .row-meta,
+#horizon #reviewArea .row-meta {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-weight: 580;
+  font-size: max(15px, 0.83em);
+}
+#horizon
+  #hGrid
+  #currentPassdownContent
+  .report
+  .brief-line:has(.tag:is(.Critical, .Urgent, .High)) {
+  padding-left: 14px;
+}
+#horizon
+  #hGrid
+  #currentPassdownContent
+  .report
+  .brief-line:has(.tag:is(.Critical, .Urgent, .High))::before {
+  content: "";
+  position: absolute;
+  inset: var(--row34) auto var(--row34) 0;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--statusAmber);
+}
+#horizon
+  #hGrid
+  #currentPassdownContent
+  .report
+  .brief-line:has(.tag.Critical):before {
+  background: var(--statusRed);
+}
+#horizon
+  #hGrid
+  #currentPassdownContent
+  .report
+  .brief-line:has(.tag.Urgent):before {
+  background: var(--statusOrange);
+}
+#horizon :is(#hGrid, #sheet, #pasteModal, #deckH) .tag.Critical {
+  --state: var(--statusRed);
+}
+#horizon :is(#hGrid, #sheet, #pasteModal, #deckH) .tag.Urgent {
+  --state: var(--statusOrange);
+}
+#horizon :is(#hGrid, #sheet, #pasteModal, #deckH) .tag.High {
+  --state: var(--statusAmber);
+}
+#horizon :is(#hGrid, #sheet, #pasteModal, #deckH) .tag.done {
+  --state: var(--statusGreen);
+}
+#horizon
+  :is(#hGrid, #sheet, #pasteModal, #deckH)
+  .tag:is(.Critical, .Urgent, .High, .done) {
+  color: var(--state);
+  background: color-mix(in srgb, var(--state) 9%, var(--paper));
+  font-weight: 700;
+}
+#horizon #hGrid #briefPriorities:not(.no-critical) {
+  border: 1px solid color-mix(in srgb, var(--statusRed) 24%, var(--paper));
+  background: color-mix(in srgb, var(--statusRed) 4%, var(--paper));
+  color: var(--statusRed);
+  border-radius: 13px;
+}
+#horizon #hGrid #briefPriorities .urgent-text {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#horizon #hGrid #briefPriorities .urgent-text span {
+  display: block;
+  -webkit-line-clamp: unset;
+  max-height: none;
+  line-height: 1.52;
+}
+#horizon #hGrid #briefPriorities .alert-heading {
+  color: var(--statusRed);
+}
+#horizon #currentPassdownContent .entry-wrap:focus-within,
+#horizon #currentPassdownContent .entry-wrap:hover {
+  background: var(--tint);
+}
+#horizon #hGrid .directive-preview strong,
+#horizon #hGrid .entryH b {
+  overflow-wrap: anywhere;
+}
+#horizon #hGrid .management-post p.multiline {
+  font-size: var(--reading34);
+  line-height: 1.65;
+}
+#horizon #hGrid #commIndex .picked {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--teal);
+}
+#horizon .results-meta {
+  flex-wrap: wrap;
+}
+#horizon #smartOpen {
+  color: var(--teal);
+  background: var(--tint);
+}
+#horizon #design34 {
+  padding: 4px 6px 2px;
+  margin: 0;
+}
+#horizon #design34 summary {
+  color: var(--teal);
+  padding: 5px 0;
+  font-weight: 680;
+}
+#horizon #hEdit:not(:empty) {
+  max-height: 48dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  top: 0;
+}
+#horizon .designGrid {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+#horizon .set34 b {
+  font-size: 13px;
+  color: var(--muted);
+}
+#horizon .set34 > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+#horizon .set34 .hb {
+  border: 1px solid var(--line);
+  font-size: 13px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+#horizon [data-pref="palette"] i {
+  display: block;
+  background:
+    linear-gradient(var(--c) 25%, transparent 25%),
+    linear-gradient(90deg, var(--p) 63%, var(--c) 63%);
+  width: 29px;
+  height: 23px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+#horizon [data-pref="accent"] i {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+#horizon #hEdit .hb[aria-pressed="true"]:after {
+  content: none;
+}
+#horizon #status34 {
+  display: block;
+  color: var(--teal);
+  font-weight: 650;
+}
+#horizon #pasteModal .modal {
+  width: min(940px, 96vw);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: clamp(16px, 2.3vw, 30px);
+  scroll-padding: 15px 0 100px;
+}
+#horizon #pasteModal .modal-head {
+  margin-bottom: 12px;
+}
+#horizon #pasteModal .eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+#horizon #pasteTitle {
+  font:
+    750 clamp(24px, 2vw, 30px)/1.2 Manrope,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+#horizon #reportText {
+  font:
+    400 17px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  min-height: clamp(165px, 24vh, 320px);
+  padding: 16px;
+  border-radius: 13px;
+}
+#horizon #pasteModal #noteTools {
+  margin: 4px 0 0;
+}
+#horizon #noteTools .hb {
+  background: var(--tint);
+  color: var(--teal);
+}
+#horizon #pasteModal .modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper);
+  padding: 14px 0 0;
+  bottom: 0;
+  position: sticky;
+  z-index: 5;
+  box-shadow: 0 16px var(--paper);
+}
+#horizon #submitActions,
+#horizon #pasteModal .submit-actions,
+#horizon #hMsgTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+#horizon #pasteModal #submissionHelper {
+  flex: 1 1 210px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#horizon
+  #pasteModal.review34
+  :is(#textGroup, #liveChecks, #individual, #hOp, #suggestAI) {
+  display: none !important;
+}
+#horizon #pasteModal.review34 #reviewArea {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+}
+#horizon #pasteModal.review34 .modal {
+  display: flex;
+  flex-direction: column;
+}
+#horizon #pasteModal.review34 .modal > * {
+  flex-shrink: 0;
+}
+#horizon #pasteModal.review34 #composeSlot {
+  order: 4;
+}
+#horizon #pasteModal.review34 .modal-actions {
+  order: 5;
+}
+#horizon #pasteModal #composerNote:not(:empty),
+#horizon #smartStatus:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 10px 12px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 8px;
+}
+#horizon #pasteModal #composerNote:empty {
+  display: none;
+}
+#horizon #reviewArea .reviewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+#horizon #reviewArea .reviewHead b {
+  font-size: 18px;
+}
+#horizon #reviewArea .reviewHead p {
+  margin: 3px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+#horizon #reviewArea .order34 {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#horizon #reviewArea .order34 button {
+  background: var(--soft);
+  font-size: 14px;
+}
+#horizon #reviewArea .entry34 {
+  border-top: 1px solid var(--line);
+}
+#horizon #reviewArea .entry34 summary {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  line-height: 1.5;
+  padding: 13px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+#horizon #reviewArea .entry34 summary:hover {
+  background: var(--soft);
+}
+#horizon #reviewArea .entry34 summary .report {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#horizon #reviewArea .entry34 .brief-line {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.5;
+}
+#horizon #reviewArea .brief-line b {
+  color: var(--teal);
+  font-weight: 750;
+  font-size: 18px;
+}
+#horizon #reviewArea .brief-line .tag.Normal {
+  display: none;
+}
+#horizon #reviewArea .entryActions {
+  font-size: 13px;
+  color: var(--teal);
+}
+#horizon #reviewArea .entryActions b {
+  color: var(--muted);
+  font-weight: 500;
+  margin-right: 12px;
+}
+#horizon #reviewArea .entry34[open] summary {
+  background: var(--tint);
+}
+#horizon #reviewArea .change34 {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 0 0 10px 10px;
+}
+#horizon #reviewArea .change34 textarea {
+  min-height: 85px;
+}
+#horizon #reviewArea .change34 label {
+  display: grid;
+  gap: 4px;
+}
+#horizon #reviewArea .flag34 {
+  color: var(--statusAmber);
+  padding: 0 4px 10px;
+  font-weight: 600;
+}
+#horizon #carry34 {
+  padding: 12px;
+  background: var(--soft);
+  max-height: 26vh;
+  overflow: auto;
+}
+#horizon #smart34 {
+  width: min(1150px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: clamp(15px, 2.4vw, 32px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+#horizon #smart34 header,
+#horizon #smart34 footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 10px 0;
+  z-index: 2;
+}
+#horizon #smart34 footer {
+  top: auto;
+  bottom: 0;
+  border-top: 1px solid var(--line);
+}
+#horizon #smart34 .smartCols {
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  gap: 22px;
+}
+#horizon #smart34 aside {
+  align-self: start;
+  position: sticky;
+  top: 70px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+#horizon #smart34 pre {
+  font:
+    400 16px/1.6 Inter,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 54dvh;
+  overflow: auto;
+}
+#horizon #smart34 .smartItem {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+#horizon #smart34 label:not(.check-line) {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 10px 0;
+}
+#horizon #smart34 :is(input:not([type="checkbox"]), select, textarea) {
+  font:
+    400 16px/1.5 Inter,
+    sans-serif;
+  width: 100%;
+  border: 1px solid var(--stroke);
+  padding: 8px;
+  border-radius: 8px;
+}
+#horizon #smart34 .decision {
+  color: var(--teal);
+}
+#horizon #smart34::backdrop {
+  background: rgb(11 35 45/0.42);
+}
+#horizon #smart34 .multiline {
+  white-space: pre-wrap;
+  font-size: 18px;
+}
+#horizon :is([hidden], .hidden) {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  #horizon #pasteModal .modal {
+    width: 100%;
+    max-height: 98dvh;
+  }
+  #horizon #pasteModal .modal-actions {
+    position: static;
+    padding-top: 9px;
+  }
+  #horizon #pasteModal .submit-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #horizon #pasteModal #analyzeBtn {
+    flex: auto;
+  }
+  #horizon #reviewArea .entry34 summary {
+    display: block;
+  }
+  #horizon #reviewArea .entryActions {
+    display: block;
+    margin-top: 6px;
+    text-align: right;
+  }
+  #horizon #smart34 .smartCols {
+    display: block;
+  }
+  #horizon #smart34 aside,
+  #horizon #smart34 footer {
+    position: static;
+  }
+  #horizon #smart34 pre {
+    max-height: 23vh;
+  }
+  #horizon #hEdit:not(:empty) {
+    position: static;
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #horizon * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #horizon #hEdit {
+    display: none !important;
+  }
+  #horizon #currentPassdownContent * {
+    color: black !important;
+  }
+}
+
+#horizon[data-art="Hide"] #sky .panorama {
+  display: none;
+}
+#horizon #page-roc .results-meta {
+  justify-content: flex-start;
+  gap: 10px;
+}
+#horizon #page-roc #rocCount {
+  margin-inline-start: auto;
+}
+#horizon #reviewArea .order34 {
+  justify-content: flex-start;
+}
+#horizon #reviewArea .order34 [data-sort34="only"] {
+  margin-inline-start: auto;
+}
+#horizon #reviewArea .entry34 summary .brief-line > div {
+  display: inline;
+}
+#horizon #reviewArea .entry34 summary .tag {
+  margin-inline-start: 8px;
+}
+#horizon #reviewArea .entry34 summary .brief-line > div .line-copy {
+  line-height: 1.55;
+}
+#horizon #hGrid .hpBody:has(#page-overview) {
+  scroll-padding-top: 16px;
+}
+#horizon #hEdit:has(#design34[open]) {
+  position: relative;
+}
+#horizon #toast {
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  #horizon:is([data-dock="Left"], [data-dock="Right"]) #hdock {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 3px;
+    gap: 2px;
+    justify-content: space-around;
+  }
+  #horizon:is([data-dock="Left"], [data-dock="Right"]) #hdock .hb {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 7px 2px;
+    font-size: clamp(10px, 2.65vw, 12px);
+  }
+}
+@media (forced-colors: active) {
+  #horizon [aria-pressed="true"],
+  #horizon [aria-current="page"] {
+    outline: 3px solid Highlight;
+  }
+  #horizon .hb {
+    border: 1px solid ButtonText;
+  }
+}
+
+#horizon #hGrid #briefPriorities.alert34 {
+  padding: 6px 14px;
+}
+#horizon #hGrid #briefPriorities.alert34 > div {
+  justify-content: start;
+  gap: 6px;
+}
+#horizon #hGrid #briefPriorities.alert34 .hb {
+  font-size: 14px;
+  color: var(--statusRed);
+  min-height: 34px;
+}
+#horizon #hGrid #currentPassdownContent .brief-title .byline34 {
+  flex: 1 0 100%;
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 470;
+}
+#horizon #hGrid #currentPassdownContent .brief-line:focus {
+  background: var(--tint);
+  border-radius: 8px;
+  outline: 2px solid var(--teal);
+}
+#horizon #hIndex details[open] {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+#horizon #hIndex #findLine34 {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  font-size: 16px;
+}
+#horizon #hIndex summary {
+  padding: 6px 0;
+  min-height: 32px;
+}
+#horizon #hIndex .matches34 {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-height: 32vh;
+  overflow: auto;
+}
+#horizon #hIndex .matches34 button {
+  background: var(--paper);
+  margin: 2px;
+}
+#horizon #sheet .browse34 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+#horizon #pasteModal.review34 #reviewArea .entry34 summary {
+  align-items: baseline;
+}
+#horizon #pasteModal .modal-actions .submit-actions {
+  justify-content: flex-end;
+}
+
+#horizon #hGrid #h-overview #briefWrap,
+#horizon #hGrid #h-overview .shift-briefing-hero,
+#horizon #hGrid #tile-overview {
+  background: var(--paper) !important;
+}
+#horizon #hGrid #h-overview .brief-head {
+  background-color: var(--paper);
+}
+#horizon #reviewArea .entry34 summary .line-copy {
+  font-weight: 430;
+}
+#horizon #pasteModal .reviewHead .hb {
+  color: var(--teal);
+}
+#horizon #smart34 label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#horizon #smart34 .inline {
+  flex-wrap: wrap;
+}
+#horizon #smart34 .inline > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #horizon #pasteModal.review34 .modal-actions {
+    position: sticky;
+    bottom: 0;
+    padding-top: 6px;
+  }
+  #horizon #pasteModal.review34 #submissionHelper {
+    font-size: 13px;
+  }
+  #horizon #pasteModal.review34 #submissionHelper:not(.risk34) {
+    display: none;
+  }
+  #horizon #pasteModal.review34 .submit-actions {
+    flex-wrap: nowrap;
+  }
+  #horizon #pasteModal .modal-head {
+    gap: 6px;
+  }
+  #horizon #pasteModal.review34 #reviewArea .entry34 summary {
+    padding-block: 10px;
+  }
+}
